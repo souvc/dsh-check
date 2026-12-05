@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: 构建一致性 + 引擎/路由/渲染自检
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # client.js 是构建产物但需要入库，这里守住「源码改了没重新 build」的情况
+      - name: 校验 client.js 与源码一致
+        run: node scripts/build-client.mjs --check
+
+      - name: 引擎自检
+        run: node scripts/smoke.mjs
+
+      - name: 路由与工具自检
+        run: node scripts/route-smoke.mjs
+
+      # 渲染自检需要 react / react-dom / jsdom，项目本身零运行时依赖，所以按需装到临时目录
+      - name: 安装渲染自检依赖
+        run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/wf-react-check" react react-dom jsdom
+
+      - name: 渲染与交互自检
+        env:
+          WF_REACT_BASE: ${{ runner.temp }}/wf-react-check
+        run: node scripts/render-smoke.mjs

@@ -1,10 +1,15 @@
 # 内容合规检测 · dsh-check
 
+[![CI](https://github.com/souvc/dsh-check/actions/workflows/ci.yml/badge.svg)](https://github.com/souvc/dsh-check/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 发之前扫一遍：通用风险、敏感/灰产词、小红书限流词、广告法极限词与行业承诺、医疗与化妆品宣称、B 站规则，外加模板里没替换的占位符。左边贴文案，右边标出位置、给替换建议，能改的直接一键替换。
 
 **检测全在浏览器本地跑**：词库和引擎随插件内联，不调接口、不联网，正文不出本机。点「立即检测」一定有结果，不会因为登录态或路由问题没反应。
 
 ![面板](docs/screenshot.png)
+
+**目录**：[30 秒上手](#30-秒上手) · [面板里有什么](#面板里有什么) · [能查什么](#能查什么) · [可交付报告模板](#可交付报告模板) · [让模型自己查](#让模型自己查) · [接口](#接口) · [目录](#目录) · [自检](#自检) · [说几句实在话](#说几句实在话) · [更新](#更新) · [反馈与参与](#反馈与参与)
 
 ## 30 秒上手
 
@@ -13,6 +18,8 @@
 3. 边打边扫，右边实时出结果；点某条命中会跳回左侧原文并选中。
 4. 要改的地方按建议改，错别字和自定义词可以点「一键替换可改项」。
 5. 改完点「复制报告」，把检测结论贴进审稿单，或者直接发。
+
+环境要求：Node 18 以上。插件零运行时依赖，不需要 `npm install`。
 
 手动装也行：在 profile 的 `package.json` 里加 `"dsh-check": "link:D:/workgithub/deepseek-harness/dsh-check"`，把它加进 `dsh.profile.bundles`，然后 `dsh plugin add` 或 `pnpm install`。
 
@@ -143,6 +150,11 @@ scripts/smoke.mjs        引擎自检（命中、规避、偏移、占位符、�
 scripts/route-smoke.mjs  路由与工具自检
 scripts/render-smoke.mjs 真实 React 渲染 + 点击交互 + 两端一致性自检
 scripts/preview.mjs      导出静态预览页（.preview/*.html）
+docs/                    README 截图（面板 / 全文高亮 / 报告）
+.github/workflows/ci.yml CI：构建一致性 + 引擎/路由/渲染自检
+CONTRIBUTING.md          本地跑起来、加词条、提交规范
+SECURITY.md              漏洞上报与安全边界
+CHANGELOG.md             版本历史
 ```
 
 改词库或引擎之后要重新生成浏览器半片，否则面板还在用旧的：
@@ -176,6 +188,15 @@ npm run preview    # 生成 .preview/panel*.html
 - **0.4.0**：新增可交付报告模板系统。内置商务蓝 / 科技深色 / 暖橙活力 / 极简留白 / 审计留痕 5 套 HTML 主题 + 标准 / 精简 2 套 Markdown 模板；报告页签支持选主题、填抬头（标题 / 检测对象 / 检测方）、iframe 预览、导出 HTML / Word / Markdown；Word 用纯 `Uint8Array` 打包 docx，浏览器端直接下载；`check_article` 与 `/check/api/report` 同步支持 `format`/`theme`/抬头参数。
 - **0.3.0**：界面重做一遍。图标换成同一套 24×24 网格的矢量图（原来的手写路径在 14px 下会糊成一团）；头部、范围条、结果头、页签、筛选分成独立层级，水平间距和控件高度统一定义；窄侧边栏（≤420px）自动单列、范围条换行、页脚按钮只剩图标；顺手修好头部「报告」按钮点了没反应的死分支。
 - **0.2.0**：检测从 Host 接口下沉到浏览器本地，插件路由被挡时也不会「点了没反应」；自定义词库改存本机 localStorage。
+
+完整历史见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 反馈与参与
+
+- **漏检 / 误报 / 界面异常**：[提 issue](https://github.com/souvc/dsh-check/issues/new?template=bug_report.yml)，附原文片段（脱敏）和期望结果。
+- **补词条**：直接改 `lib/dict/*.json` 提 PR 最快，记得跑 `npm run build`，并说明依据与「不该命中」的写法。
+- **安全问题**：不要开公开 issue，走 [SECURITY.md](SECURITY.md)。
+- 开发、自检、提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可
 

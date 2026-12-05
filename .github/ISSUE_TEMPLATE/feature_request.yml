@@ -1,0 +1,55 @@
+name: 功能建议
+description: 新词库、新规则、新平台、报告模板，或交互改进
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        词库类建议可以直接提 PR（改 `lib/dict/*.json` 后跑 `npm run build`），比等我们排期快。
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 建议类型
+      options:
+        - 新增词条 / 词库
+        - 新增检测规则
+        - 支持新平台规则（抖音、视频号、公众号等）
+        - 报告模板
+        - 界面与交互
+        - 性能
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      description: 说场景比说方案有用。比如「发抖音口播稿时，平台会拦下 XX 类说法，现在查不出来」
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你设想的做法
+      description: 有具体词条、规则口径或判定依据，一并写在这里
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考依据
+      description: 法规条款、平台规则原文链接、官方说明截图。有依据的规则才容易被采纳
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: 是否愿意提交 PR
+      options:
+        - label: 我可以自己改并提 PR
+        - label: 我可以提供词表，但需要你们改代码
