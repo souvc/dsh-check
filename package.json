@@ -38,6 +38,21 @@
     "sensitive-words",
     "广告法"
   ],
+  "author": {
+    "name": "souvc",
+    "url": "https://github.com/souvc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/souvc/dsh-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/souvc/dsh-check/issues"
+  },
+  "homepage": "https://github.com/souvc/dsh-check#readme",
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT",
   "dsh": {
     "bundle": {

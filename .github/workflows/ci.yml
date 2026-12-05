@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# 连续 push 时取消上一次未跑完的，省 runner 时间也少一条红色历史
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Node ${{ matrix.node }} · 构建一致性 + 三项自检
