@@ -12,7 +12,7 @@
 
 ## 本地跑起来
 
-要求 Node 18 以上（CI 用 20），不需要 `npm install`——项目没有运行时依赖。
+要求 Node 20 以上（CI 在 20 / 22 上各跑一遍），不需要 `npm install`——项目没有运行时依赖。
 
 ```bash
 node scripts/build-client.mjs --check   # 校验 client.js 与源码是否一致

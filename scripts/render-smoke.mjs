@@ -49,6 +49,15 @@ globalThis.Element = dom.window.Element
 globalThis.Node = dom.window.Node
 globalThis.getComputedStyle = dom.window.getComputedStyle
 
+// react-dom 19 在模块初始化时读 navigator.userAgent 判断浏览器类型。
+// navigator 是 Node 21 才加的全局，且是只读 getter：Node 18/20 没有，Node 21+ 赋值会抛错，
+// 所以统一用 defineProperty 覆盖，保证三个 Node 版本都能跑。
+Object.defineProperty(globalThis, 'navigator', {
+  value: dom.window.navigator,
+  configurable: true,
+  writable: true,
+})
+
 // 面板会顺手同步一次自定义词库，这里直接让它失败，走本地分支
 dom.window.fetch = async () => {
   throw new Error('offline')

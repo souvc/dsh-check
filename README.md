@@ -19,7 +19,7 @@
 4. 要改的地方按建议改，错别字和自定义词可以点「一键替换可改项」。
 5. 改完点「复制报告」，把检测结论贴进审稿单，或者直接发。
 
-环境要求：Node 18 以上。插件零运行时依赖，不需要 `npm install`。
+环境要求：Node 20 以上（CI 在 20 / 22 上各跑一遍）。插件零运行时依赖，不需要 `npm install`。
 
 手动装也行：在 profile 的 `package.json` 里加 `"dsh-check": "link:D:/workgithub/deepseek-harness/dsh-check"`，把它加进 `dsh.profile.bundles`，然后 `dsh plugin add` 或 `pnpm install`。
 

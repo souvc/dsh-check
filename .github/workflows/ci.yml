@@ -11,14 +11,19 @@ permissions:
 
 jobs:
   test:
-    name: 构建一致性 + 引擎/路由/渲染自检
+    name: Node ${{ matrix.node }} · 构建一致性 + 三项自检
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Node 22 有 navigator 全局、20 没有，这类版本差异只有双版本跑才暴露
+        node: [20, 22]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node }}
 
       # client.js 是构建产物但需要入库，这里守住「源码改了没重新 build」的情况
       - name: 校验 client.js 与源码一致
@@ -30,9 +35,10 @@ jobs:
       - name: 路由与工具自检
         run: node scripts/route-smoke.mjs
 
-      # 渲染自检需要 react / react-dom / jsdom，项目本身零运行时依赖，所以按需装到临时目录
+      # 渲染自检需要 react / react-dom / jsdom，项目本身零运行时依赖，所以按需装到临时目录。
+      # 锁大版本，避免上游发新版把 CI 打挂；升级时同步改这里和本地 WF_REACT_BASE。
       - name: 安装渲染自检依赖
-        run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/wf-react-check" react react-dom jsdom
+        run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/wf-react-check" react@19 react-dom@19 jsdom@31
 
       - name: 渲染与交互自检
         env:
