@@ -1,0 +1,64 @@
+# ---- 依赖 ----
+node_modules/
+.pnpm-store/
+jspm_packages/
+.yarn/
+
+# ---- 构建与预览产物 ----
+# npm run preview 生成静态预览页，属于本机临时产物，不入库
+.preview/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# ---- 日志 ----
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---- 缓存与临时文件 ----
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.temp/
+tmp/
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ---- 测试与覆盖率 ----
+coverage/
+.nyc_output/
+
+# ---- 环境变量（模板除外）----
+.env
+.env.*
+!.env.example
+
+# ---- 系统文件 ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---- 编辑器 ----
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# ---- WorkBuddy 本地记忆与工作区数据 ----
+.workbuddy/

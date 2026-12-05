@@ -1,0 +1,5 @@
+# dsh-check bundle：Host 半片注册 /check/api/* 路由并注册 check_article 工具，
+# dsh.client 声明让 Web 应用加载 ./client 浏览器半片（侧边栏入口 + 检测面板）。
+- insert:
+    - id: check
+      name: 'dsh-check'

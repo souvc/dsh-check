@@ -1,0 +1,54 @@
+{
+  "name": "dsh-check",
+  "version": "0.4.0",
+  "private": true,
+  "description": "内容合规检测：七类词库本机跑，标位置给替换建议；内置 5 套可交付报告模板，导出 HTML/Word/Markdown。",
+  "type": "module",
+  "icon": "icon.svg",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client/ui.js",
+    "lib/**/*.js",
+    "lib/dict/*.json",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "build:check": "node scripts/build-client.mjs --check",
+    "smoke": "node scripts/smoke.mjs && node scripts/route-smoke.mjs",
+    "render": "node scripts/render-smoke.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node scripts/build-client.mjs --check && node scripts/smoke.mjs && node scripts/route-smoke.mjs && node scripts/render-smoke.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "content-compliance",
+    "sensitive-words",
+    "广告法"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}
