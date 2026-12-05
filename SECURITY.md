@@ -9,7 +9,7 @@
 **不要开公开 issue。** 任选其一：
 
 - GitHub 私密上报：仓库 **Security** 标签页 → **Report a vulnerability**（推荐，能直接看到修复进度）
-- 邮件：291117974@qq.com，标题加 `[dsh-check security]` 前缀
+- 微信：扫 [README](README.md#参与) 底部的二维码，备注「dsh-check 安全」
 
 请在报告里写清：影响版本、复现步骤、影响面（能读到什么 / 能改到什么）、你的修复建议（如果有）。
 

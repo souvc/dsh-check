@@ -151,6 +151,10 @@ npm run preview # 生成 .preview/panel*.html，浏览器直接打开
 
 补词条是最快的参与方式：改 `lib/dict/*.json` 提 PR，记得 `npm run build`，并说明依据和「不该命中」的写法。漏检、误报、界面问题[提 issue](https://github.com/souvc/dsh-check/issues/new?template=bug_report.yml)。安全问题别开公开 issue，走 [SECURITY.md](SECURITY.md)。开发与提交规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+有需求、想聊用法，或者只是想提一句「这个词漏了」，扫码加微信：
+
+<img src="docs/wechat-qr.png" width="200" alt="微信二维码">
+
 ## 许可
 
 MIT
