@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.4.1] - 2026-12
+
+### 修复
+
+- 插件列表和设置页只显示裸包名 `dsh-check`、没有描述。补 `locale/en.json`、`locale/zh.json` 里的 `meta.title` / `meta.description`，并在 `exports` 里导出 `./locale/*.json` 与 `./package.json`。
+
 ## [0.4.0] - 2026-12
 
 ### 新增

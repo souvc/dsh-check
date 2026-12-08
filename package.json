@@ -1,6 +1,6 @@
 {
   "name": "dsh-check",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "内容合规检测：七类词库本机跑，标位置给替换建议；内置 5 套可交付报告模板，导出 HTML/Word/Markdown。",
   "type": "module",
@@ -9,6 +9,8 @@
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
     "./icon": "./icon.svg"
   },
   "files": [
@@ -18,6 +20,7 @@
     "lib/**/*.js",
     "lib/dict/*.json",
     "cordis.patch.yml",
+    "locale/*.json",
     "icon.svg",
     "README.md",
     "LICENSE"

@@ -102,6 +102,8 @@ check_article(text: "<正文>", categories: ["ad", "medical"], minSeverity: "blo
 index.js                 Host 半片：/check/api/* 路由 + check_article 工具
 client.js                浏览器半片（构建产物，勿手改）：词库 + 引擎 + 面板
 client/ui.js             面板源码
+locale/en.json           插件列表 / 详情页显示的名称与描述（英文）
+locale/zh.json           同上（中文）
 lib/assemble.js          词库装配（纯函数，两端共用）
 lib/normalize.js         归一化（全角 / 异体 / 零宽 / 插符）+ 原文偏移映射
 lib/scan.js              AC 自动机 + 正则规则 + 去重 + 计分
@@ -145,7 +147,7 @@ npm run preview # 生成 .preview/panel*.html，浏览器直接打开
 
 ## 更新
 
-0.4.0 加了可交付报告模板，0.3.0 重做界面，0.2.0 把检测从 Host 接口下沉到浏览器本地。完整记录见 [CHANGELOG.md](CHANGELOG.md)。
+0.4.1 补齐插件列表里的中文名称与描述（`locale/*.json`），0.4.0 加了可交付报告模板，0.3.0 重做界面，0.2.0 把检测从 Host 接口下沉到浏览器本地。完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 参与
 

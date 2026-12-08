@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Content compliance check",
+    "description": "Checks copy against seven local word lists — sensitive words, ad-law superlatives, Xiaohongshu limits, medical claims, Bilibili rules, unreplaced placeholders and typos — marks every hit in place with a replacement suggestion, and exports reports as HTML, Word, or Markdown."
+  }
+}
